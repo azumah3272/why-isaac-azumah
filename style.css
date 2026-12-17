@@ -1,0 +1,1203 @@
+/* ==============================
+   1. DESIGN TOKENS
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+    /* Colours */
+    --color-background: #F7F3EC;
+    --color-surface: #EDE6DA;
+    --color-text: #1F1C18;
+    --color-muted: #5E564D;
+    --color-accent: #B35C3E;
+    --color-secondary: #5A6351;
+
+    /* Typography */
+    --font-heading: 'Instrument Serif', Georgia, serif;
+    --font-body: 'DM Sans', Arial, sans-serif;
+
+    /* General styling */
+    --page-width: 1440px;
+    --page-padding: 5%;
+    --transition: 300ms ease;
+}
+
+
+/* ==============================
+   2. BASIC RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   3. GENERAL ELEMENTS
+================================ */
+
+h1,
+h2,
+h3,
+blockquote {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h1 {
+    color: var(--color-text);
+}
+
+p {
+    color: var(--color-muted);
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   4. SHARED PAGE STRUCTURE
+================================ */
+
+header,
+main,
+footer {
+    width: 100%;
+}
+
+header {
+    padding: 24px var(--page-padding);
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 32px;
+}
+
+nav a {
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+/* ==============================
+   5. HOMEPAGE COMPOSITION
+================================ */
+
+.home-composition {
+    width: min(100% - 10%, var(--page-width));
+    margin: 70px auto 100px;
+
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    grid-template-areas:
+        "aspirations quote about"
+        "identity identity identity"
+        "academic mantra family";
+
+    align-items: center;
+    gap: 65px 45px;
+}
+
+
+/* GRID AREAS */
+
+
+.aspirations {
+    grid-area: aspirations;
+    clip-path: polygon(0 0,
+            100% 0,
+            100% 78%,
+            50% 100%,
+            0 78%);
+
+    padding: 35px 30px 55px !important;
+    min-height: 260px;
+}
+
+
+.featured-quote {
+    grid-area: quote;
+}
+
+.about {
+    grid-area: about;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 20px;
+    width: min(calc(100% + 16px), 390px);
+    justify-self: end;
+}
+
+.identity {
+    grid-area: identity;
+}
+
+.identity-portrait {
+    display: none;
+}
+
+.academic-preview {
+    grid-area: academic;
+}
+
+.mantra {
+    grid-area: mantra;
+}
+
+.family-preview {
+    grid-area: family;
+}
+
+
+/* ==============================
+   6. CENTRAL IDENTITY
+================================ */
+
+.identity {
+    text-align: center;
+    padding: 35px 0;
+}
+
+.identity h1 {
+    font-size: clamp(4rem, 8vw, 8rem);
+    letter-spacing: -0.045em;
+}
+
+.identity p {
+    margin-top: 16px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+}
+
+
+/* ==============================
+   7. CONTENT CARDS
+================================ */
+
+.home-composition section:not(.identity) {
+    padding: 28px;
+    background: var(--color-surface);
+}
+
+.home-composition section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.home-composition section p,
+.home-composition section li {
+    font-size: 0.9rem;
+}
+
+.home-composition ul {
+    padding-left: 20px;
+}
+
+.home-composition li {
+    margin-bottom: 9px;
+}
+
+
+/* ==============================
+   8. QUOTE AND MANTRA
+================================ */
+
+.featured-quote,
+.mantra {
+    text-align: center;
+}
+
+.featured-quote blockquote {
+    font-size: 1.35rem;
+    font-style: italic;
+}
+
+.quote-attribution {
+    margin-top: 12px;
+    font-size: 0.8rem;
+}
+
+.mantra blockquote {
+    color: var(--color-accent);
+    font-size: 2rem;
+    font-style: italic;
+}
+
+
+/* ==============================
+   9. IMAGE SECTIONS
+================================ */
+
+.about,
+.academic-preview,
+.family-preview {
+    overflow: hidden;
+}
+
+.about img,
+.academic-preview img,
+.family-preview img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.portrait img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 72%;
+}
+
+.academic-preview img {
+    aspect-ratio: 3 / 2;
+    object-position: center top;
+}
+
+.family-preview img {
+    aspect-ratio: 4 / 3;
+}
+
+.about-content {
+    margin-top: 0;
+}
+
+.academic-preview figure,
+.family-preview figure {
+    margin-bottom: 18px;
+}
+
+
+/* ==============================
+   10. CARD LINKS
+================================ */
+
+.academic-preview a,
+.family-preview a {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 4px;
+}
+
+
+/* ==============================
+   11. CARD REFINEMENT
+================================ */
+
+.home-composition section:not(.identity) {
+    border: 1px solid rgba(31, 28, 24, 0.08);
+    border-radius: 4px;
+    box-shadow: 0 8px 25px rgba(31, 28, 24, 0.035);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.home-composition section:not(.identity):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(31, 28, 24, 0.07);
+}
+
+
+/* CARD HEADINGS */
+
+.home-composition section h2 {
+    color: var(--color-text);
+}
+
+
+/* IMAGE TREATMENT */
+
+.about img,
+.academic-preview img,
+.family-preview img,
+.identity-portrait img,
+.family-portrait img,
+.desktop-editorial-feature img {
+    filter: saturate(0.9) sepia(0.025) contrast(0.98);
+    transition: transform 500ms ease, filter 500ms ease;
+}
+
+.about figure,
+.academic-preview figure,
+.family-preview figure {
+    overflow: hidden;
+}
+
+.about figure:hover img,
+.academic-preview figure:hover img,
+.family-preview figure:hover img {
+    transform: scale(1.035);
+}
+
+
+/* ACCENT DETAILS */
+
+.quote-attribution {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.mantra h2 {
+    color: var(--color-secondary);
+}
+
+.academic-preview a:hover,
+.family-preview a:hover {
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+/* ==============================
+   12. SVG CONNECTING LINES
+================================ */
+
+.home-composition {
+    position: relative;
+    isolation: isolate;
+}
+
+.branch-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.branch-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.branch-art path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.45;
+}
+
+/* Keep the cards and heading above the lines */
+.home-composition section {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==============================
+   13. FAMILY PAGE
+================================ */
+
+.family-intro {
+    width: min(90%, var(--page-width));
+    margin: 80px auto 100px;
+    text-align: center;
+}
+
+.family-intro h1 {
+    font-size: clamp(3rem, 6vw, 6rem);
+    letter-spacing: -0.035em;
+    max-width: 900px;
+    margin: 0 auto 24px;
+}
+
+.family-intro>p {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    font-size: 1rem;
+}
+
+.family-portrait {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.family-portrait img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.family-portrait figcaption {
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+/* ==============================
+   14. FAMILY BACKGROUND
+================================ */
+
+.family-background {
+    width: min(85%, 1100px);
+    margin: 0 auto 100px;
+    padding: 55px 7%;
+    border-top: 1px solid rgba(31, 28, 24, 0.15);
+    border-bottom: 1px solid rgba(31, 28, 24, 0.15);
+}
+
+.family-background h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin-bottom: 25px;
+}
+
+.family-background p {
+    max-width: 750px;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+/* ==============================
+   15. PARENTS SECTION
+================================ */
+
+.parents {
+    width: min(85%, 1100px);
+    margin: 0 auto 100px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+}
+
+.parents>h2 {
+    grid-column: 1 / -1;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin-bottom: -20px;
+}
+
+.parent {
+    padding: 30px;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-surface);
+}
+
+.parent h3 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.parent p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+/* ==============================
+   16. SIBLINGS SECTION
+================================ */
+
+.siblings {
+    width: min(85%, 1100px);
+    margin: 0 auto 100px;
+    padding: 45px 0;
+
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+
+    border-top: 1px solid rgba(31, 28, 24, 0.15);
+    border-bottom: 1px solid rgba(31, 28, 24, 0.15);
+}
+
+.siblings h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.siblings p {
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+/* ==============================
+   17. FAMILY REFLECTION
+================================ */
+
+.family-reflection {
+    width: min(85%, 1100px);
+    margin: 0 auto 120px;
+    padding: 70px 10%;
+    text-align: center;
+    background: var(--color-surface);
+}
+
+.family-reflection h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 30px;
+}
+
+.family-reflection blockquote {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--color-accent);
+}
+
+/* ==============================
+   18. SHARED FOOTER
+================================ */
+
+footer {
+    border-top: 1px solid rgba(31, 28, 24, 0.12);
+    padding: 45px 5%;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+footer ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    list-style: none;
+    margin: 15px 0 25px;
+}
+
+footer .social-links {
+    gap: 20px;
+}
+
+footer a {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+footer .social-links a[aria-label] {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--social-color, var(--color-text));
+    transition: color 280ms ease, transform 280ms ease;
+}
+
+footer .social-links a[aria-label]:hover,
+footer .social-links a[aria-label]:focus-visible {
+    color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+footer .social-links a[aria-label]:focus-visible {
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+footer .social-links svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+footer .social-links .social-link--instagram {
+    --social-color: #E4405F;
+}
+
+footer .social-links .social-link--tiktok {
+    --social-color: var(--color-text);
+}
+
+footer .social-links .social-link--whatsapp {
+    --social-color: #25D366;
+}
+
+footer>p:last-of-type {
+    margin-top: 20px;
+    font-size: 0.8rem;
+}
+
+/* ==============================
+   19. ACADEMIC PAGE INTRODUCTION
+================================ */
+
+.academic-intro {
+    width: min(90%, var(--page-width));
+    margin: 80px auto 70px;
+    text-align: center;
+}
+
+.academic-intro h1 {
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    letter-spacing: -0.04em;
+    margin-bottom: 25px;
+}
+
+.academic-intro p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* ==============================
+   20. ACADEMIC NAVIGATION
+================================ */
+
+.academic-navigation {
+    width: min(90%, 1100px);
+    margin: 0 auto 100px;
+    padding: 30px 0;
+    border-top: 1px solid rgba(31, 28, 24, 0.15);
+    border-bottom: 1px solid rgba(31, 28, 24, 0.15);
+    text-align: center;
+}
+
+.academic-navigation h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.academic-navigation ol {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 35px;
+    list-style: none;
+}
+
+.academic-navigation a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 5px;
+}
+
+.academic-navigation a:hover {
+    border-color: var(--color-accent);
+}
+
+/* ==============================
+   21. ACADEMIC STAGES
+================================ */
+
+.academic-stage {
+    width: min(85%, 1100px);
+    margin: 0 auto;
+    padding: 55px 7%;
+    border-bottom: 1px solid rgba(31, 28, 24, 0.15);
+    scroll-margin-top: 40px;
+}
+
+.academic-stage>h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+.academic-stage>h3 {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.academic-stage p {
+    max-width: 750px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.academic-stage ul {
+    padding-left: 22px;
+    margin: 15px 0 25px;
+}
+
+.academic-stage li {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.academic-stage>a {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 4px;
+}
+
+.academic-stage>a:hover {
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+/* ==============================
+   22. SHS & TERTIARY EMPHASIS
+================================ */
+
+#shs,
+#tertiary {
+    background: var(--color-surface);
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 35px;
+}
+
+#shs>h2,
+#tertiary>h2 {
+    color: var(--color-accent);
+}
+
+#shs>h3,
+#tertiary>h3 {
+    margin-top: 28px;
+}
+
+#shs ul,
+#tertiary ul {
+    padding-left: 25px;
+}
+
+#shs li,
+#tertiary li {
+    margin-bottom: 12px;
+}
+
+/* ==============================
+   DESKTOP EDITORIAL FEATURES
+================================ */
+
+.desktop-editorial-feature {
+    display: none;
+}
+
+@media (min-width: 801px) {
+    .academic-activity-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(190px, 0.78fr);
+        align-items: center;
+        gap: clamp(24px, 3vw, 40px);
+        margin: 18px 0 30px;
+    }
+
+    .academic-activity-layout > ul {
+        margin: 0;
+    }
+
+    .academic-activity-photo {
+        display: block;
+        margin: 0;
+    }
+
+    .desktop-editorial-feature img {
+        display: block;
+        width: 100%;
+        border-radius: 4px;
+    }
+
+    .desktop-editorial-feature figcaption {
+        margin-top: 12px;
+        color: var(--color-muted);
+        font-size: 0.8rem;
+    }
+
+    .academic-activity-photo img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .academic-activity-photo:hover img,
+    .friendship-feature__image:hover img {
+        transform: scale(1.025);
+    }
+
+    .friendship-feature {
+        display: grid;
+        width: min(85%, 1100px);
+        margin: 0 auto 100px;
+        padding-top: 64px;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(40px, 7vw, 90px);
+        border-top: 1px solid rgba(31, 28, 24, 0.15);
+    }
+
+    .friendship-feature__image {
+        margin: 0;
+    }
+
+    .friendship-feature__image img {
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .friendship-feature__copy h2 {
+        margin-bottom: 24px;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+    }
+
+    .friendship-feature__copy p {
+        max-width: 540px;
+        font-size: 1rem;
+        line-height: 1.9;
+    }
+}
+
+/* ==============================
+   23. RESPONSIVE EDITORIAL LAYOUT
+================================ */
+
+@media (max-width: 800px) {
+    nav {
+        gap: clamp(12px, 4vw, 24px);
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    .home-composition {
+        width: min(calc(100% - 32px), 560px);
+        margin: 28px auto 64px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "identity"
+            "about"
+            "family"
+            "academic"
+            "aspirations"
+            "quote"
+            "mantra";
+        gap: 20px;
+    }
+
+    .branch-art {
+        display: none;
+    }
+
+    .identity {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: clamp(230px, calc(64vw - 20px), 360px);
+        padding: 22px 40% 18px 0;
+        text-align: left;
+    }
+
+    .identity::before {
+        margin-bottom: 12px;
+        color: var(--color-accent);
+        content: "A PERSONAL STORY";
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+    }
+
+    .identity h1 {
+        max-width: 7ch;
+        font-size: clamp(2.25rem, 10vw, 3.8rem);
+        line-height: 0.94;
+    }
+
+    .identity p {
+        max-width: 24ch;
+        margin-top: 14px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+    }
+
+    .identity-portrait {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        display: block;
+        width: 36%;
+        margin: 0;
+    }
+
+    .identity-portrait img {
+        width: 100%;
+        height: 100%;
+        border-radius: 2px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .home-composition section:not(.identity) {
+        padding: 18px !important;
+        border-radius: 2px;
+        box-shadow: none;
+    }
+
+    .home-composition section h2 {
+        margin-bottom: 10px;
+        font-size: clamp(1.4rem, 5.8vw, 1.8rem);
+    }
+
+    .home-composition section p,
+    .home-composition section li {
+        font-size: 0.88rem;
+        line-height: 1.6;
+    }
+
+    .about {
+        width: 100%;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        justify-self: stretch;
+        gap: 14px;
+        padding: 16px !important;
+        border: 1px solid rgba(31, 28, 24, 0.1);
+        background: var(--color-surface);
+    }
+
+    .about-content {
+        min-width: 0;
+    }
+
+    .about-content h2 {
+        font-size: clamp(1.2rem, 5.2vw, 1.65rem) !important;
+        line-height: 1;
+    }
+
+    .about-content h3 {
+        margin-bottom: 6px;
+        font-size: 1.1rem;
+    }
+
+    .about-content p {
+        font-size: 0.82rem !important;
+    }
+
+    .aspirations {
+        min-height: 0;
+        clip-path: none;
+        padding: 18px 0 !important;
+        border: 0 !important;
+        border-top: 2px solid var(--color-accent) !important;
+        border-bottom: 1px solid rgba(31, 28, 24, 0.15) !important;
+        background: transparent !important;
+    }
+
+    .aspirations ul {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+        list-style: none;
+        counter-reset: aspiration;
+    }
+
+    .aspirations li {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: 8px;
+        margin: 0;
+        padding: 10px 0;
+        border-top: 1px solid rgba(31, 28, 24, 0.1);
+        counter-increment: aspiration;
+    }
+
+    .aspirations li::before {
+        color: var(--color-accent);
+        content: "0" counter(aspiration);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+    }
+
+    .family-preview,
+    .academic-preview {
+        padding: 18px 0 20px !important;
+        border: 0 !important;
+        border-top: 1px solid rgba(31, 28, 24, 0.15) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+
+    .family-preview figure,
+    .academic-preview figure {
+        margin-bottom: 14px;
+    }
+
+    .family-preview img,
+    .academic-preview img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .featured-quote {
+        padding: 18px !important;
+        border: 0 !important;
+        border-top: 2px solid var(--color-accent) !important;
+        background: var(--color-surface) !important;
+    }
+
+    .featured-quote blockquote {
+        font-size: 1.08rem;
+        line-height: 1.45;
+    }
+
+    .featured-quote blockquote p {
+        font-size: 0.92rem;
+    }
+
+    .mantra {
+        justify-content: center;
+        padding: 18px !important;
+        border: 1px solid rgba(90, 99, 81, 0.45) !important;
+        background: transparent !important;
+    }
+
+    .mantra h2 {
+        color: var(--color-secondary);
+    }
+
+    .mantra blockquote {
+        font-size: clamp(1.55rem, 6.8vw, 2rem);
+        line-height: 1.05;
+    }
+
+    .home-composition section:not(.identity):hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .family-intro {
+        margin: 48px auto 64px;
+    }
+
+    .family-intro h1 {
+        font-size: clamp(2.8rem, 9vw, 4.5rem);
+    }
+
+    .family-intro > p {
+        margin-bottom: 30px;
+    }
+
+    .family-background,
+    .parents,
+    .siblings,
+    .family-reflection {
+        margin-bottom: 64px;
+    }
+
+    .parents {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .parents > h2 {
+        margin-bottom: 0;
+    }
+
+    .parent {
+        padding: 24px;
+    }
+
+    .siblings {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 32px 0;
+    }
+
+    .family-reflection {
+        padding: 40px 8%;
+    }
+}
+
+@media (min-width: 390px) and (max-width: 800px) {
+    .home-composition {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+        grid-template-areas:
+            "identity identity"
+            "about about"
+            "family family"
+            "academic academic"
+            "aspirations aspirations"
+            "quote mantra";
+    }
+
+    .aspirations ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+    }
+}
+
+@media (max-width: 359px) {
+    header {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .home-composition section:not(.identity):hover,
+    .about figure:hover img,
+    .academic-preview figure:hover img,
+    .family-preview figure:hover img,
+    .academic-activity-photo:hover img,
+    .friendship-feature__image:hover img,
+    footer .social-links a[aria-label]:hover,
+    footer .social-links a[aria-label]:focus-visible {
+        transform: none !important;
+    }
+}
